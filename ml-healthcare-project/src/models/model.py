@@ -11,7 +11,7 @@ class Model:
 
     def preprocess_data(self):
         # Example preprocessing: fill missing values and encode categorical variables
-        self.data.fillna(method='ffill', inplace=True)
+        self.data = self.data.ffill()
         self.data = pd.get_dummies(self.data, drop_first=True)
 
     def train(self, target_column):
